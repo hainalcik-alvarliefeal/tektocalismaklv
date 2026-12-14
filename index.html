@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Sınıf Coğrafya | 3.1. Tektonik Süreçler İnteraktif Çalışma Kılavuzu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile backdrop for drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Modül Menüsü">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <span class="brand-badge">10. SINIF COĞRAFYA</span>
+          <h1 class="brand-title">3.1. Tektonik Süreçler</h1>
+          <span class="brand-sub">3. Ünite: Doğal Sistemler ve Süreçler (s. 46–70)</span>
+        </div>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Menüyü Daralt">
+          ✕
+        </button>
+      </div>
+
+      <div class="sidebar-student" id="sidebar-student-pill">
+        <div class="student-avatar" id="student-avatar">Ö</div>
+        <div class="student-meta">
+          <strong id="sidebar-student-name">Öğrenci Girişi Yapılmadı</strong>
+          <span id="sidebar-student-detail">Kimlik kartını doldurunuz</span>
+        </div>
+      </div>
+
+      <nav class="module-nav" id="module-nav" aria-label="Ünite Modülleri"></nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-accent btn-block" id="btn-sidebar-submit">
+          <span>📤</span> Çalışmayı Öğretmene Gönder
+        </button>
+        <button type="button" class="btn btn-ghost-light btn-sm btn-block" id="btn-reset-all">
+          🗑️ Kayıtlı Cevapları Sıfırla
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn menu-toggle-btn" id="sidebar-toggle" aria-label="Menüyü Aç/Kapat" title="Menüyü Aç/Kapat">
+            ☰
+          </button>
+          <div class="topbar-title-group">
+            <span class="topbar-unit">Doğal Sistemler ve Süreçler</span>
+            <h2 class="topbar-module-title" id="topbar-module-title">1. Giriş &amp; Anahtar Kavramlar</h2>
+          </div>
+        </div>
+
+        <div class="topbar-progress" aria-label="Çalışma İlerlemesi">
+          <div class="progress-label-row">
+            <span>İlerleme Durumu</span>
+            <strong id="progress-text">%0</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="save-indicator" id="save-indicator" title="Yanıtlar tarayıcınıza otomatik kaydedilir">
+            ● Otomatik Kayıt Aktif
+          </span>
+          <button type="button" class="btn btn-accent" id="btn-top-submit">
+            <span>📤</span> Çalışmayı Öğretmene Gönder
+          </button>
+        </div>
+      </header>
+
+      <main class="stage-container" id="module-stage" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Lightbox / Zoom Modal -->
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-toolbar">
+      <div class="lightbox-caption" id="lightbox-caption">Görsel İnceleme</div>
+      <div class="lightbox-controls">
+        <button type="button" class="lb-btn" id="lb-zoom-out" title="Uzaklaştır">−</button>
+        <span class="lb-zoom-label" id="lb-zoom-label">100%</span>
+        <button type="button" class="lb-btn" id="lb-zoom-in" title="Yakınlaştır">+</button>
+        <button type="button" class="lb-btn" id="lb-zoom-reset" title="Sığdır">Sığdır</button>
+        <button type="button" class="lb-btn lb-close" id="lb-close" title="Kapat (ESC)">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-viewport" id="lightbox-viewport">
+      <img id="lightbox-img" src="" alt="" draggable="false" />
+    </div>
+    <div class="lightbox-hint">Yakınlaştırmak için fare tekerleğini veya + / − butonlarını kullanın; yakınlaştırdığınızda sürükleyerek gezin.</div>
+  </div>
+
+  <!-- Teacher Submission Modal -->
+  <div class="modal-backdrop" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="submit-modal-title">📤 Çalışmayı Öğretmene Gönder</h3>
+        <button type="button" class="icon-btn modal-close-btn" id="submit-modal-close" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body" id="submit-modal-body"></div>
+      <div class="modal-footer" id="submit-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Teacher Hidden Calibration Mode HUD (Ctrl+Shift+K) -->
+  <div class="calibration-hud" id="calibration-hud" hidden>
+    <div class="cal-hud-head">
+      <span>🎯 Öğretmen Koordinat Kalibrasyon Modu</span>
+      <button type="button" class="cal-close-btn" id="cal-exit-btn">Kapat (Ctrl+Shift+K)</button>
+    </div>
+    <div class="cal-hud-body">
+      <div>Herhangi bir görselin üzerine tıklayın; normalize yüzdelik koordinat panoya kopyalanır.</div>
+      <div class="cal-readout" id="cal-readout">Henüz nokta seçilmedi.</div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/calibration.js"></script>
+  <script defer src="js/canvas-draw.js"></script>
+  <script defer src="js/turkey-map.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
